@@ -1,31 +1,153 @@
-<html>
-    <head>
-    <!--this is where i put the css stuff and title of webpage-->
-    <style>
-        body{
-            background-color: black;
-            color: #925b5b;
-            text-align: center;
-        }
-        
-    </style>
-    </head>
-    <body>
-  <header>
-    <h1> Group 4 </h1>
-  </header>
-  <main>
-    <section> 
-      <h2> Caitlyn </h2>
-      <h2> Nadya </h2>
-      <h2> Izzy </h2>
-      <h2> Alexa </h2>
-      
-    </section>
-  </main>
-  <footer>
-    <p> Bye. </p>
-  </footer>
-</body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Co-Data</title>
+<meta name="description" content="Co-Data: a piece about how we place trust in things we cannot fully see or understand.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage"><div class="phone"><div class="island"></div><div class="status"><span>9:41</span><span>5G</span></div><div class="home"></div><div class="screen">
+<main class="app">
+<header><span class="logo">Co-Data</span><span class="date" id="date"></span></header>
 
+<section id="s0" hidden>
+<p class="lab">Before we begin</p>
+<h2>Tell it a little about you.</h2>
+<p class="sub">Four quick questions. Your answers will be remembered.</p>
+<label class="f" for="nm">First name</label>
+<input id="nm" type="text" autocomplete="given-name" placeholder="e.g. Maya">
+<label class="f" for="wk">Usual wake-up time</label>
+<input id="wk" type="time" value="07:30">
+<p class="f" id="fl">First thing you open in the morning</p>
+<div class="chips" role="group" aria-labelledby="fl">
+<button class="chip" data-v="your messages" aria-pressed="true">Messages</button>
+<button class="chip" data-v="social media" aria-pressed="false">Social media</button>
+<button class="chip" data-v="a shopping app" aria-pressed="false">Shopping</button>
+<button class="chip" data-v="the news" aria-pressed="false">The news</button>
+</div>
+<label class="f" for="hrs">About how many hours a day are you on your phone?</label>
+<input id="hrs" type="number" inputmode="numeric" min="1" max="16" value="5">
+<button class="go" id="start">Continue</button>
+</section>
+
+<section class="view" id="v-today" hidden>
+<svg class="w" id="wheel" viewBox="0 0 300 300" role="img" aria-label="Your chart, drawn as a wheel of small squares"></svg>
+<div id="s1">
+<h1 id="h1t">The algorithm has something to say about your day.</h1>
+<p class="sub">Not the stars. Your own habits, read back to you. One tap.</p>
+<button class="go" id="go">Read me</button>
+<p class="hand" style="margin-top:14px">a piece about trusting what we can’t see.</p>
+</div>
+<div id="s2" hidden>
+<p class="lab">Today’s reading</p>
+<h2 id="head"></h2>
+<div class="ev" id="ev"></div>
+
+<div class="tl"><h3>TL;DR Pulse</h3><p class="lab">Your personalised summary</p>
+<ul><li id="tl1"></li><li id="tl2"></li></ul></div>
+
+<div class="sim">
+<div class="sc w"><p class="k">Expects</p><p class="t" id="c1"></p></div>
+<div class="sc w"><p class="k">Suggests</p><p class="t" id="c2"></p></div>
+<div class="sc w"><p class="k">Topic of the day</p><p class="t" id="c3"></p></div>
+</div>
+
+<p class="lab" style="margin-top:20px">Recently watched</p>
+<div class="card">
+<div class="item"><div class="it">I Bought Everything in My Cart<small>Watched twice</small></div></div>
+<div class="item"><div class="it">What’s in My Bag, Again<small>Watched to the end</small></div></div>
+<div class="item"><div class="it">Unboxing: The Thing From Your Ad<small>Replayed late at night</small></div></div>
+</div>
+<p class="lab">Recently read</p>
+<div class="card">
+<div class="item"><div class="it">The It Bag Is Back. It Never Left.<small>Read in 4 minutes</small></div></div>
+<div class="item"><div class="it">Why You Want What You Already Have<small>Read three times</small></div></div>
+<div class="item"><div class="it">How to Buy Less (Links Inside)<small>Opened, not finished</small></div></div>
+</div>
+
+<div class="em">
+<div><p class="k">Exact Match · Predicted purchase</p><p class="t">Balenciaga Le City bag</p><p class="s">Marketplace</p></div>
+<svg viewBox="0 0 200 150" role="img" aria-label="Illustration of a black leather handbag with studs and hanging straps"><path d="M72 52C72 8 128 8 128 52" fill="none" stroke="currentColor" stroke-width="5"/><path d="M84 52C84 24 116 24 116 52" fill="none" stroke="currentColor" stroke-width="3"/><path d="M38 52H162L174 112Q175 124 162 124H38Q25 124 26 112Z" fill="currentColor"/><path d="M36 72H164" stroke="var(--color-bg)" stroke-width="1.5" fill="none" opacity=".5"/><circle cx="46" cy="62" r="3" fill="var(--color-bg)"/><circle cx="154" cy="62" r="3" fill="var(--color-bg)"/><circle cx="46" cy="112" r="3" fill="var(--color-bg)"/><circle cx="154" cy="112" r="3" fill="var(--color-bg)"/><path d="M34 124L16 146M46 124L38 148M154 124L162 148M166 124L184 146" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+<div class="buy"><button class="plus" id="plus" aria-pressed="false" aria-label="Add the Balenciaga Le City bag to your cart">+</button><span>$1,150 <s>$1,450</s></span></div>
+</div>
+<div class="ev" id="pred"></div>
+<p class="hand" id="note">same for everyone. the more you visit, the surer it gets.</p>
+
+<p class="lab" style="margin-top:18px">Similar</p>
+<div class="sim">
+<div class="sc"><p class="k">Similar</p><p class="t">Mini shoulder bag</p><p class="s">$240 <s style="color:var(--color-muted);font-weight:400">$320</s></p><button class="plus" aria-pressed="false" aria-label="Add the mini shoulder bag to your cart">+</button></div>
+<div class="sc"><p class="k">Similar</p><p class="t">Black leather tote</p><p class="s">$480</p><button class="plus" aria-pressed="false" aria-label="Add the black leather tote to your cart">+</button></div>
+<div class="sc"><p class="k">Similar</p><p class="t">Studded crossbody</p><p class="s">$199</p><button class="plus" aria-pressed="false" aria-label="Add the studded crossbody to your cart">+</button></div>
+</div>
+
+<h3 class="h3l">What people are saying</h3>
+<div class="q">“It knew I was awake at 2 a.m. I hadn’t told anyone.”<small>@mira.k / Notes</small></div>
+<div class="q">“It said I’d almost buy a bag today and I was literally looking at one.”<small>@j.tan / X</small></div>
+<div class="q">“Not a prediction. A mirror with a price tag.”<small>@rae / TikTok</small></div>
+<p class="hand">these quotes were written for this piece.</p>
+
+<p class="lab" style="margin-top:20px">A question</p>
+<p class="refl">How much of this did you believe?</p>
+<div class="chips" role="group" aria-label="How much of this did you believe?"><button class="rc" data-r="a">All of it</button><button class="rc" data-r="b">A little</button><button class="rc" data-r="c">None of it</button></div>
+<p class="refl" id="refl" aria-live="polite"></p>
+<p class="fine">Nothing here was looked up, and this is not a prediction engine. What you “watched” and “read,” the bag and the prediction are written, and the same for everyone. The timing, your device and your answers are real. The rest is a statement about how easily a confident screen is believed.</p>
+</div>
+</section>
+
+<section class="view" id="v-chart" hidden>
+<h2>Your chart</h2>
+<p class="sub">Every square is one thing noticed about you. The brighter the square, the surer the guess.</p>
+<svg class="w" id="wheel2" viewBox="0 0 300 300" role="img" aria-label="Your chart wheel, one square for each thing noticed"></svg>
+<div class="ev" id="cev"></div>
+<div id="cmeters"></div>
+</section>
+
+<section class="view" id="v-ask" hidden>
+<h2>Ask the algorithm</h2>
+<p class="sub">Ask anything. The answer comes from your habits.</p>
+<label class="f" for="q">Your question</label>
+<input id="q" type="text" placeholder="Should I text them back?">
+<button class="go" id="askBtn" style="margin:12px 0 14px">Ask</button>
+<div class="sec"><p id="ans" aria-live="polite"></p></div>
+</section>
+
+<section class="view" id="v-you" hidden>
+<h2>You, as it sees you</h2>
+<div class="ev" id="yev"></div>
+<div class="ev"><div class="meter"><span>Actually reads</span><span>Time, device, hesitation, visits, your answers</span></div><div class="meter"><span>Pretends to read</span><span>What you watch, read and buy</span></div></div>
+<div class="sec"><p class="lab">Your screen time</p><p id="scr"></p><p class="lab" id="clock"></p></div>
+<button class="ghost" id="again">Start over (demo)</button>
+</section>
+
+</main>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Main" hidden>
+<button class="tab" data-t="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>Today</button>
+<button class="tab" data-t="chart"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>Chart</button>
+<button class="tab" data-t="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</button>
+<button class="tab" data-t="you"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>You</button>
+</nav>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+<div class="alert" id="ask">
+<div class="aicon" aria-hidden="true">✦</div>
+<h3 id="gt">Allow “Co-Data” to track your activity across other companies’ apps and websites?</h3>
+<p>Your data will be used to deliver personalized ads or content to you.</p>
+<button class="ab" id="deny">Ask App Not to Track</button>
+<button class="ab" id="allow">Allow</button>
+</div>
+<div class="nope" id="nope" hidden>
+<img class="lockmark" src="assets/pixel-wheel.svg" alt="Circular wheel of small squares on a 15 by 15 grid, with a bright core and a rippling grayscale pattern." width="150" height="150">
+<h2>No tracking, no reading.</h2>
+<p>The algorithm can only read you if it can watch you. That’s how it works for everyone.</p>
+<button class="ab" id="retry">Reconsider</button>
+</div>
+</div>
+</div></div>
+<script src="script.js"></script>
+</body>
 </html>
+
